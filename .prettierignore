@@ -1,0 +1,10 @@
+node_modules/
+**/static/lib/
+**/static/description/
+**/static/demo/
+LICENSE
+*.pyc
+__pycache__/
+.coverage
+.pytest_cache/
+.ruff_cache/

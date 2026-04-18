@@ -1,0 +1,105 @@
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ─── Virtual environments ─────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Testing / coverage ───────────────────────────────────────────────────
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+htmlcov/
+
+# ─── Tooling ──────────────────────────────────────────────────────────────
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# ─── Node / OWL ───────────────────────────────────────────────────────────
+node_modules/
+.npm/
+.yarn/
+.pnp.*
+.eslintcache
+package-lock.json
+yarn.lock
+
+# ─── Odoo ─────────────────────────────────────────────────────────────────
+*.pyc
+.odoo.conf
+odoo.conf
+filestore/
+*.log
+sessions/
+.vscode-odoo/
+
+# ─── IDE / Editor ─────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── OS ───────────────────────────────────────────────────────────────────
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# ─── Local secrets / env ──────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Local tooling / agent state ──────────────────────────────────────────
+.claude/
+.aider*
+.cursor/
+
+# ─── Build artifacts ──────────────────────────────────────────────────────
+*.zip
+/tmp/
+/out/
+
+# ─── Playwright / test artifacts ──────────────────────────────────────────
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/

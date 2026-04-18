@@ -1,0 +1,104 @@
+# Modern Accounting Kit — Python tooling configuration
+#
+# This project is an Odoo 18 addon suite, not a pip package, so there is no
+# [build-system] / [project] table. This file is consumed by black, isort,
+# ruff, and coverage for dev-time formatting and linting.
+
+# ─── Black ────────────────────────────────────────────────────────────────
+[tool.black]
+line-length = 99
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+(
+  /(
+      \.git
+    | \.venv
+    | \.tox
+    | build
+    | dist
+    | node_modules
+  )/
+)
+'''
+
+# ─── isort ────────────────────────────────────────────────────────────────
+[tool.isort]
+profile = "black"
+line_length = 99
+known_first_party = [
+    "modern_accounting_base",
+    "modern_reports",
+    "modern_dashboard",
+]
+known_third_party = ["odoo"]
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
+skip = [".venv", "node_modules"]
+
+# ─── Ruff ─────────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+extend-exclude = [
+    ".venv",
+    "node_modules",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+# Curated rule set for Odoo addons. We avoid enabling rule families that
+# collide with Odoo idioms (e.g. magical framework imports, manifest dicts).
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "W",    # pycodestyle warnings
+    "I",    # isort (import order)
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "UP",   # pyupgrade
+    "SIM",  # simplify
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "E501",   # line-length handled by black
+    "B008",   # function calls in defaults are common in Odoo API
+    "UP007",  # Optional[X] still clearer than X | None in Odoo signatures
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__manifest__.py" = ["B018"]            # manifest is an expression statement by design
+"**/tests/**" = ["F401", "F811"]        # test fixtures shadow/unused imports are normal
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "modern_accounting_base",
+    "modern_reports",
+    "modern_dashboard",
+]
+
+# ─── Coverage (pytest-cov / coverage.py) ──────────────────────────────────
+[tool.coverage.run]
+branch = true
+source = [
+    "modern_accounting_base",
+    "modern_reports",
+    "modern_dashboard",
+]
+omit = [
+    "*/tests/*",
+    "*/__manifest__.py",
+    "*/migrations/*",
+]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+fail_under = 80
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]

@@ -1,0 +1,87 @@
+{
+  "name": "modern-accounting-dev",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dev-only package manifest for ESLint/Prettier tooling. Odoo addons do not bundle Node output \u2014 this file exists so contributors can run lint and format locally and in CI.",
+  "scripts": {
+    "lint:js": "eslint \"**/*.js\" --max-warnings=0",
+    "lint:js:fix": "eslint \"**/*.js\" --fix",
+    "format": "prettier --write \"**/*.{js,json,yml,yaml,md,scss,css,xml}\"",
+    "format:check": "prettier --check \"**/*.{js,json,yml,yaml,md,scss,css,xml}\""
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.3.2",
+    "@prettier/plugin-xml": "^3.4.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "browser": true,
+      "es2022": true
+    },
+    "parserOptions": {
+      "ecmaVersion": 2022,
+      "sourceType": "module"
+    },
+    "extends": ["eslint:recommended", "prettier"],
+    "globals": {
+      "owl": "readonly",
+      "odoo": "readonly",
+      "luxon": "readonly",
+      "Chart": "readonly"
+    },
+    "rules": {
+      "no-unused-vars": [
+        "warn",
+        {"argsIgnorePattern": "^_", "varsIgnorePattern": "^_"}
+      ],
+      "no-console": ["warn", {"allow": ["warn", "error"]}],
+      "no-debugger": "error",
+      "prefer-const": "error",
+      "eqeqeq": ["error", "always", {"null": "ignore"}]
+    },
+    "overrides": [
+      {
+        "files": ["**/*.test.js", "**/tests/**/*.js"],
+        "rules": {"no-unused-expressions": "off"}
+      }
+    ],
+    "ignorePatterns": [
+      "node_modules/",
+      "**/static/lib/**",
+      "**/static/description/**"
+    ]
+  },
+  "prettier": {
+    "printWidth": 99,
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": false,
+    "quoteProps": "as-needed",
+    "trailingComma": "es5",
+    "bracketSpacing": false,
+    "bracketSameLine": false,
+    "arrowParens": "always",
+    "endOfLine": "lf",
+    "overrides": [
+      {
+        "files": "*.xml",
+        "options": {"tabWidth": 4, "printWidth": 120}
+      },
+      {
+        "files": "*.md",
+        "options": {"tabWidth": 2, "printWidth": 100, "proseWrap": "preserve"}
+      },
+      {
+        "files": "*.{yml,yaml}",
+        "options": {"tabWidth": 2}
+      }
+    ]
+  }
+}
